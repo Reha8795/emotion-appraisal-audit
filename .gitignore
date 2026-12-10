@@ -16,3 +16,4 @@ dbt/target/
 dbt/logs/
 dbt/*.duckdb
 .DS_Store
+.github/
