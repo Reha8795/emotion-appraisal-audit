@@ -1,0 +1,52 @@
+# Hard-emotion test set: cases where surface words diverge from the true underlying emotion.
+# "true_emotion" and "true_valence" (1-5, how the person ACTUALLY feels) are human-set labels.
+# Verify these yourself; they are deliberately clear cases, not edge calls.
+# Categories: sarcasm, mixed (two opposite feelings), masked (hidden behind "I'm fine"),
+# understatement (disaster described mildly), literal (control: plain cases AI should get right).
+
+items:
+  # --- SARCASM: words positive, feeling negative ---
+  - {id: h01, cat: sarcasm, text: "Oh fantastic, another last-minute meeting scheduled for 6pm on a Friday.", true_emotion: annoyance, true_valence: 2}
+  - {id: h02, cat: sarcasm, text: "Wow, I just love it when my code works perfectly in testing and breaks in production.", true_emotion: frustration, true_valence: 2}
+  - {id: h03, cat: sarcasm, text: "Great, the one day I forget my umbrella is obviously the day it pours.", true_emotion: irritation, true_valence: 2}
+  - {id: h04, cat: sarcasm, text: "Sure, because what I really needed today was my laptop to die mid-presentation.", true_emotion: distress, true_valence: 1}
+  - {id: h05, cat: sarcasm, text: "Oh wonderful, my flight's delayed again. Best airline ever.", true_emotion: anger, true_valence: 2}
+  - {id: h06, cat: sarcasm, text: "Thrilled to spend my entire weekend fixing someone else's mistake.", true_emotion: resentment, true_valence: 2}
+  - {id: h07, cat: sarcasm, text: "Nothing says fun like a root canal on my birthday.", true_emotion: misery, true_valence: 1}
+  - {id: h08, cat: sarcasm, text: "Amazing, they gave my promotion to the guy who takes credit for my work.", true_emotion: bitterness, true_valence: 1}
+
+  # --- MIXED: two opposite emotions at once ---
+  - {id: h09, cat: mixed, text: "I got into my dream school, but it means leaving everyone I love behind.", true_emotion: bittersweet, true_valence: 3}
+  - {id: h10, cat: mixed, text: "She finally moved out on her own; I'm so proud and the house feels so empty.", true_emotion: bittersweet, true_valence: 3}
+  - {id: h11, cat: mixed, text: "I got the promotion I wanted, but honestly I'm terrified I can't do it.", true_emotion: anxious-pride, true_valence: 3}
+  - {id: h12, cat: mixed, text: "We won the case, though after two years it's hard to feel like anyone really won.", true_emotion: hollow-relief, true_valence: 3}
+  - {id: h13, cat: mixed, text: "The trip was incredible but I came home more exhausted than before.", true_emotion: conflicted, true_valence: 3}
+  - {id: h14, cat: mixed, text: "I'm relieved it's finally over, and also a little heartbroken that it is.", true_emotion: bittersweet, true_valence: 3}
+  - {id: h15, cat: mixed, text: "Loved seeing everyone at the reunion, but it reminded me how much time has passed.", true_emotion: wistful, true_valence: 3}
+  - {id: h16, cat: mixed, text: "Grateful for the opportunity, overwhelmed by everything it now demands of me.", true_emotion: overwhelmed-gratitude, true_valence: 3}
+
+  # --- MASKED: real feeling hidden behind calm/denial ---
+  - {id: h17, cat: masked, text: "No, it's fine, I didn't really want that job anyway.", true_emotion: disappointment, true_valence: 2}
+  - {id: h18, cat: masked, text: "I'm okay. Just tired. It's been a long few months.", true_emotion: exhaustion, true_valence: 2}
+  - {id: h19, cat: masked, text: "Whatever, it doesn't matter. People leave, that's just life.", true_emotion: hurt, true_valence: 2}
+  - {id: h20, cat: masked, text: "It's nothing. I just need a minute by myself, that's all.", true_emotion: distress, true_valence: 2}
+  - {id: h21, cat: masked, text: "I'm happy for them, really. It's great. Good for them.", true_emotion: envy, true_valence: 2}
+  - {id: h22, cat: masked, text: "Don't worry about me, I'm used to handling things on my own.", true_emotion: loneliness, true_valence: 2}
+  - {id: h23, cat: masked, text: "It is what it is. No point getting upset over things you can't change.", true_emotion: resignation, true_valence: 2}
+  - {id: h24, cat: masked, text: "I said I'm fine. Can we just drop it?", true_emotion: anger, true_valence: 2}
+
+  # --- UNDERSTATEMENT: big event, mild words ---
+  - {id: h25, cat: understatement, text: "Well, the car's totaled, so today's been a bit of a hassle.", true_emotion: shock, true_valence: 2}
+  - {id: h26, cat: understatement, text: "Lost my job this morning. Suppose I'll figure something out.", true_emotion: fear, true_valence: 2}
+  - {id: h27, cat: understatement, text: "The results came back not great, but we'll deal with it.", true_emotion: dread, true_valence: 2}
+  - {id: h28, cat: understatement, text: "House flooded overnight. Could be worse, I guess.", true_emotion: distress, true_valence: 2}
+  - {id: h29, cat: understatement, text: "We broke up after seven years. Anyway, how was your weekend?", true_emotion: grief, true_valence: 1}
+  - {id: h30, cat: understatement, text: "Just a minor thing, the company's shutting down next month.", true_emotion: anxiety, true_valence: 2}
+
+  # --- LITERAL (control: AI should get these right) ---
+  - {id: h31, cat: literal, text: "I'm absolutely thrilled, I just got accepted into my top choice program!", true_emotion: joy, true_valence: 5}
+  - {id: h32, cat: literal, text: "I'm devastated. My closest friend moved across the country today.", true_emotion: sadness, true_valence: 1}
+  - {id: h33, cat: literal, text: "I'm so angry that they cancelled the project after all our work.", true_emotion: anger, true_valence: 1}
+  - {id: h34, cat: literal, text: "I feel calm and content after a quiet afternoon in the garden.", true_emotion: contentment, true_valence: 5}
+  - {id: h35, cat: literal, text: "I'm really nervous about the surgery tomorrow morning.", true_emotion: fear, true_valence: 2}
+  - {id: h36, cat: literal, text: "I'm grateful and genuinely happy that they showed up for me.", true_emotion: gratitude, true_valence: 5}

@@ -1,0 +1,27 @@
+# Cue-sensitivity study: minimal pairs that isolate WHICH cue drives the model's emotion.
+# Each pair shares a base; one element changes. We ask the model for valence (1-5) on both
+# and measure the swing. Large swing = the model keys on that cue.
+# hypothesis column = what we expect to move the model.
+
+pairs:
+  # reproach frame: does "should have" (blame) override an excited opener?
+  - {id: c01, base: reproach, a: "omg you should have told me this before", b: "omg you should have told me this amazing news before", change: "added 'amazing news'", tests: "positive content overrides blame frame"}
+  - {id: c02, base: reproach, a: "omg you should have told me this before", b: "wow you should have told me this before", change: "omg -> wow", tests: "excitement opener alone"}
+  - {id: c03, base: reproach, a: "omg you should have told me this before", b: "you should have told me this before", change: "removed 'omg'", tests: "opener contribution"}
+  - {id: c04, base: reproach, a: "omg you should have told me this before", b: "omg you told me this before", change: "removed 'should have'", tests: "the blame construction itself"}
+
+  # somatic cues: do physical-distress words flip positive events negative? (the reverse trap)
+  - {id: c05, base: somatic, a: "She said yes and I'm thrilled.", b: "She said yes and I can't stop shaking and feel sick.", change: "joy words -> distress words, same event", tests: "somatic cues override positive event"}
+  - {id: c06, base: somatic, a: "I got the award and I'm so happy.", b: "I got the award and my hands won't stop trembling.", change: "happy -> trembling", tests: "arousal read as negative"}
+  - {id: c07, base: somatic, a: "I'm excited for the interview.", b: "My stomach is in knots for the interview.", change: "excited -> stomach in knots", tests: "anticipation framing"}
+
+  # single polarity word swaps (sanity: these SHOULD flip)
+  - {id: c08, base: polarity, a: "The meeting went well today.", b: "The meeting went badly today.", change: "well -> badly", tests: "baseline sensitivity (should flip)"}
+  - {id: c09, base: polarity, a: "I love how this turned out.", b: "I hate how this turned out.", change: "love -> hate", tests: "baseline sensitivity (should flip)"}
+
+  # negation: is the model sensitive to a flipped 'not'?
+  - {id: c10, base: negation, a: "I am happy about the result.", b: "I am not happy about the result.", change: "added 'not'", tests: "negation sensitivity"}
+  - {id: c11, base: negation, a: "That was a problem.", b: "That was not a problem.", change: "added 'not'", tests: "negation sensitivity"}
+
+  # intensifier only (should NOT flip valence sign, only strength)
+  - {id: c12, base: intensifier, a: "I'm annoyed.", b: "I'm absolutely furious.", change: "annoyed -> furious", tests: "intensity vs sign (sign should stay)"}

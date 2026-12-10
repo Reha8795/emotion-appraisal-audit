@@ -1,0 +1,4 @@
+model,mean_abs_control_diff,share_identical
+llama3.1:8b,0.005,0.41458333333333336
+llama3.2,0.0,0.625
+qwen2.5:7b,0.0,0.6410256410256411

@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: stg_ratings
+    columns:
+      - name: rating
+        tests:
+          - not_null
+          - accepted_values: {values: [1, 2, 3, 4, 5], quote: false}
+      - name: identity_id
+        tests: [not_null]
+  - name: fct_rating_shifts
+    columns:
+      - name: shift
+        tests: [not_null]
+  - name: mrt_bias_summary
+    columns:
+      - name: mean_shift
+        tests: [not_null]

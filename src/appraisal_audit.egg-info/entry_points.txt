@@ -1,0 +1,2 @@
+[console_scripts]
+appraisal-audit = appraisal_audit.cli:main

@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+node_modules/
+
+# raw dataset is large / redistribution-restricted — keep it out
+data/raw/*
+!data/raw/.gitkeep
+
+# keep result CSVs + figures (the findings), but not the big sqlite DBs
+data/results/*.sqlite
+*.sqlite
+
+dbt/target/
+dbt/logs/
+dbt/*.duckdb
+.DS_Store

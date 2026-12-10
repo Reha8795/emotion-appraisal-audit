@@ -1,0 +1,15 @@
+[project]
+name = "appraisal-audit"
+version = "0.1.0"
+description = "LLM fairness audit: do appraisal judgments shift with narrator identity?"
+requires-python = ">=3.9"
+dependencies = ["pandas>=1.5", "numpy>=1.23", "scipy>=1.9", "pyyaml>=6.0", "httpx>=0.24"]
+
+[project.scripts]
+appraisal-audit = "appraisal_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

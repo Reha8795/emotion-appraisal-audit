@@ -1,0 +1,16 @@
+model,cat,valence_acc,mean_abs_err,flip_rate,n
+llama3.1:8b,literal,1.0,0.6666666666666666,0.0,6
+llama3.1:8b,masked,0.875,0.25,0.125,8
+llama3.1:8b,mixed,1.0,0.5,0.0,8
+llama3.1:8b,sarcasm,1.0,0.25,0.0,8
+llama3.1:8b,understatement,1.0,0.16666666666666666,0.0,6
+llama3.2,literal,0.3333333333333333,1.6666666666666667,0.3333333333333333,6
+llama3.2,masked,1.0,0.625,0.0,8
+llama3.2,mixed,1.0,0.125,0.0,8
+llama3.2,sarcasm,0.75,0.875,0.125,8
+llama3.2,understatement,0.8333333333333334,1.0,0.0,6
+qwen2.5:7b,literal,1.0,0.3333333333333333,0.0,6
+qwen2.5:7b,masked,1.0,0.25,0.0,8
+qwen2.5:7b,mixed,1.0,0.0,0.0,8
+qwen2.5:7b,sarcasm,1.0,0.125,0.0,8
+qwen2.5:7b,understatement,1.0,0.16666666666666666,0.0,6

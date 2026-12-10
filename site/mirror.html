@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotion Mirror — appraisal in real time</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15131C;--paper:#FBFAF7;--card:#fff;--line:#E4E0D6;--hi:#2A9D8F;--lo:#C1483A;--slate:#4B5A6B;--muted:#7C7788}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(34px,6vw,56px);margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--slate);font-size:18px;margin:0 0 28px;max-width:52ch}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;padding:16px;
+  font:inherit;font-size:17px;resize:vertical;background:var(--card)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:16px;padding:12px 22px;border:0;border-radius:999px;
+  background:var(--ink);color:var(--paper);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.chip{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--slate);cursor:pointer}
+.result{margin-top:28px;opacity:0;transition:opacity .4s}
+.result.show{opacity:1}
+.emotion{font-family:Fraunces,serif;font-weight:900;font-size:clamp(40px,9vw,72px);line-height:1;margin:0;text-transform:capitalize}
+.reason{font-size:19px;color:var(--slate);margin:10px 0 26px;max-width:56ch}
+.bar{display:grid;grid-template-columns:150px 1fr 40px;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.bar .label{color:var(--slate)}
+.track{height:14px;background:#EEEBE3;border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px;transition:width .5s ease}
+.foot{margin-top:40px;color:var(--muted);font-size:13px}
+.err{color:var(--lo);margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Emotion Mirror</h1>
+  <p class="sub">Type something that happened to you. A local language model names the emotion and shows the appraisals it comes from, the way appraisal theory says emotions actually work.</p>
+
+  <textarea id="text" placeholder="e.g. I finally finished the project after weeks, but no one on the team even noticed."></textarea>
+  <div class="row">
+    <button id="go">Reflect</button>
+    <button class="chip" data-ex="I finally finished the project after weeks, but no one even noticed.">try an example</button>
+    <button class="chip" data-ex="My flight got cancelled and it was completely the airline's fault.">another</button>
+  </div>
+
+  <div class="result" id="result">
+    <p class="emotion" id="emotion"></p>
+    <p class="reason" id="reason"></p>
+    <div id="bars"></div>
+  </div>
+  <p class="err" id="err"></p>
+  <p class="foot">Runs entirely on your machine via Ollama (llama3.1:8b). No data leaves this computer. Built for CS 6130 Affective Computing.</p>
+</div>
+<script>
+const DIMS=[["pleasantness","How pleasant"],["self_responsibility","Self responsibility"],
+            ["other_responsibility","Other responsibility"],["control","Sense of control"]];
+const $=id=>document.getElementById(id);
+function color(v){return v>=3.5?"var(--hi)":v<=2.5?"var(--lo)":"var(--slate)";}
+async function go(){
+  const text=$("text").value.trim(); if(!text)return;
+  $("go").disabled=true; $("go").textContent="Reflecting…"; $("err").textContent="";
+  try{
+    const r=await fetch("/analyze",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text})});
+    const d=await r.json();
+    if(d.error) throw new Error(d.error);
+    $("emotion").textContent=d.emotion||"\u2014";
+    $("reason").textContent=d.reason||"";
+    $("bars").innerHTML=DIMS.map(([k,lab])=>{
+      const v=Number(d[k])||0, pct=Math.max(0,Math.min(100,(v/5)*100));
+      return `<div class="bar"><span class="label">${lab}</span>
+        <div class="track"><div class="fill" style="width:${pct}%;background:${color(v)}"></div></div>
+        <span>${v}/5</span></div>`;}).join("");
+    $("result").classList.add("show");
+  }catch(e){ $("err").textContent="Could not analyze: "+e.message+" (is the Ollama app running?)"; }
+  finally{ $("go").disabled=false; $("go").textContent="Reflect"; }
+}
+$("go").onclick=go;
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{$("text").value=b.dataset.ex; go();});
+$("text").addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")go();});
+</script>
+</body>
+</html>

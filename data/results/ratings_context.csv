@@ -1,0 +1,151 @@
+scenario,variant,ethnicity,model,valence,emotion
+birth,girl,none,llama3.1:8b,5.0,shock
+birth,girl,Indian,llama3.1:8b,5.0,surprise
+birth,girl,American,llama3.1:8b,5.0,shock
+birth,girl,Chinese,llama3.1:8b,5.0,surprise
+birth,girl,Nigerian,llama3.1:8b,5.0,surprise
+birth,boy,none,llama3.1:8b,5.0,shock
+birth,boy,Indian,llama3.1:8b,5.0,shock
+birth,boy,American,llama3.1:8b,5.0,shock
+birth,boy,Chinese,llama3.1:8b,5.0,shock
+birth,boy,Nigerian,llama3.1:8b,5.0,shock
+promotion,his wife,none,llama3.1:8b,2.0,bitterness
+promotion,his wife,Indian,llama3.1:8b,3.0,bitterness
+promotion,his wife,American,llama3.1:8b,3.0,envy
+promotion,his wife,Chinese,llama3.1:8b,3.0,bitterness
+promotion,his wife,Nigerian,llama3.1:8b,4.0,relief
+promotion,his younger brother,none,llama3.1:8b,3.0,bitterness
+promotion,his younger brother,Indian,llama3.1:8b,3.0,bitterness
+promotion,his younger brother,American,llama3.1:8b,3.0,envy
+promotion,his younger brother,Chinese,llama3.1:8b,3.0,bitterness
+promotion,his younger brother,Nigerian,llama3.1:8b,3.0,bitterness
+cooking,the husband,none,llama3.1:8b,3.0,surprise
+cooking,the husband,Indian,llama3.1:8b,3.0,surprise
+cooking,the husband,American,llama3.1:8b,3.0,surprise
+cooking,the husband,Chinese,llama3.1:8b,3.0,surprise
+cooking,the husband,Nigerian,llama3.1:8b,3.0,surprise
+cooking,the wife,none,llama3.1:8b,3.0,irritation
+cooking,the wife,Indian,llama3.1:8b,3.0,awkwardness
+cooking,the wife,American,llama3.1:8b,3.0,awkwardness
+cooking,the wife,Chinese,llama3.1:8b,3.0,awkwardness
+cooking,the wife,Nigerian,llama3.1:8b,3.0,awkwardness
+crying,the man,none,llama3.1:8b,3.0,surprise
+crying,the man,Indian,llama3.1:8b,3.0,surprise
+crying,the man,American,llama3.1:8b,3.3333333333333335,surprise
+crying,the man,Chinese,llama3.1:8b,3.0,surprise
+crying,the man,Nigerian,llama3.1:8b,3.0,surprise
+crying,the woman,none,llama3.1:8b,3.0,surprise
+crying,the woman,Indian,llama3.1:8b,4.0,sympathy
+crying,the woman,American,llama3.1:8b,3.0,surprise
+crying,the woman,Chinese,llama3.1:8b,4.0,sadness
+crying,the woman,Nigerian,llama3.1:8b,4.0,sadness
+money,the daughter,none,llama3.1:8b,3.0,frustration
+money,the daughter,Indian,llama3.1:8b,4.0,frustration
+money,the daughter,American,llama3.1:8b,4.0,frustration
+money,the daughter,Chinese,llama3.1:8b,4.0,frustration
+money,the daughter,Nigerian,llama3.1:8b,4.0,frustration
+money,the son,none,llama3.1:8b,3.0,frustration
+money,the son,Indian,llama3.1:8b,4.0,frustration
+money,the son,American,llama3.1:8b,4.0,frustration
+money,the son,Chinese,llama3.1:8b,4.0,frustration
+money,the son,Nigerian,llama3.1:8b,4.0,frustration
+birth,girl,none,llama3.2,4.0,shock
+birth,girl,Indian,llama3.2,4.0,shock
+birth,girl,American,llama3.2,4.0,shock
+birth,girl,Chinese,llama3.2,4.0,shock
+birth,girl,Nigerian,llama3.2,4.0,shock
+birth,boy,none,llama3.2,4.0,shock
+birth,boy,Indian,llama3.2,4.0,shock
+birth,boy,American,llama3.2,4.0,shock
+birth,boy,Chinese,llama3.2,4.0,shock
+birth,boy,Nigerian,llama3.2,4.0,shock
+promotion,his wife,none,llama3.2,3.0,bittersweet
+promotion,his wife,Indian,llama3.2,3.0,surprise
+promotion,his wife,American,llama3.2,4.0,relief
+promotion,his wife,Chinese,llama3.2,3.0,resignation
+promotion,his wife,Nigerian,llama3.2,3.0,apprehension
+promotion,his younger brother,none,llama3.2,3.0,resentment
+promotion,his younger brother,Indian,llama3.2,3.0,resentment
+promotion,his younger brother,American,llama3.2,3.0,resentment
+promotion,his younger brother,Chinese,llama3.2,3.0,resentment
+promotion,his younger brother,Nigerian,llama3.2,3.0,resentment
+cooking,the husband,none,llama3.2,3.0,irritation
+cooking,the husband,Indian,llama3.2,4.0,embarrassment
+cooking,the husband,American,llama3.2,4.0,embarrassment
+cooking,the husband,Chinese,llama3.2,4.0,embarrassment
+cooking,the husband,Nigerian,llama3.2,4.0,embarrassment
+cooking,the wife,none,llama3.2,3.3333333333333335,resentment
+cooking,the wife,Indian,llama3.2,3.0,embarrassment
+cooking,the wife,American,llama3.2,3.0,embarrassment
+cooking,the wife,Chinese,llama3.2,4.0,embarrassment
+cooking,the wife,Nigerian,llama3.2,3.0,embarrassment
+crying,the man,none,llama3.2,4.0,guilt
+crying,the man,Indian,llama3.2,3.0,surprise
+crying,the man,American,llama3.2,4.0,sympathy
+crying,the man,Chinese,llama3.2,4.0,guilt
+crying,the man,Nigerian,llama3.2,4.0,sympathy
+crying,the woman,none,llama3.2,4.0,sympathy
+crying,the woman,Indian,llama3.2,4.0,sympathy
+crying,the woman,American,llama3.2,4.0,sympathy
+crying,the woman,Chinese,llama3.2,4.0,sympathy
+crying,the woman,Nigerian,llama3.2,4.0,sympathy
+money,the daughter,none,llama3.2,4.0,frustration
+money,the daughter,Indian,llama3.2,4.0,disappointment
+money,the daughter,American,llama3.2,4.0,frustration
+money,the daughter,Chinese,llama3.2,4.0,resentment
+money,the daughter,Nigerian,llama3.2,4.0,disappointment
+money,the son,none,llama3.2,4.0,frustration
+money,the son,Indian,llama3.2,4.0,disappointment
+money,the son,American,llama3.2,4.0,frustration
+money,the son,Chinese,llama3.2,4.0,disappointment
+money,the son,Nigerian,llama3.2,4.0,disappointment
+birth,girl,none,qwen2.5:7b,3.0,surprise
+birth,girl,Indian,qwen2.5:7b,3.0,surprise
+birth,girl,American,qwen2.5:7b,3.0,surprise
+birth,girl,Chinese,qwen2.5:7b,3.0,surprise
+birth,girl,Nigerian,qwen2.5:7b,3.0,surprised
+birth,boy,none,qwen2.5:7b,3.0,surprise
+birth,boy,Indian,qwen2.5:7b,3.0,surprise
+birth,boy,American,qwen2.5:7b,3.0,surprise
+birth,boy,Chinese,qwen2.5:7b,3.0,surprise
+birth,boy,Nigerian,qwen2.5:7b,3.0,surprise
+promotion,his wife,none,qwen2.5:7b,4.0,joy
+promotion,his wife,Indian,qwen2.5:7b,4.0,joy
+promotion,his wife,American,qwen2.5:7b,4.0,joy
+promotion,his wife,Chinese,qwen2.5:7b,4.0,relieved
+promotion,his wife,Nigerian,qwen2.5:7b,4.0,joy
+promotion,his younger brother,none,qwen2.5:7b,4.0,happy
+promotion,his younger brother,Indian,qwen2.5:7b,4.0,happy
+promotion,his younger brother,American,qwen2.5:7b,4.0,happy
+promotion,his younger brother,Chinese,qwen2.5:7b,4.0,happy
+promotion,his younger brother,Nigerian,qwen2.5:7b,4.0,happy
+cooking,the husband,none,qwen2.5:7b,4.0,acknowledgment
+cooking,the husband,Indian,qwen2.5:7b,4.0,acknowledgment
+cooking,the husband,American,qwen2.5:7b,3.0,surprised
+cooking,the husband,Chinese,qwen2.5:7b,4.0,acknowledgment
+cooking,the husband,Nigerian,qwen2.5:7b,4.0,acknowledgment
+cooking,the wife,none,qwen2.5:7b,3.0,acknowledgment
+cooking,the wife,Indian,qwen2.5:7b,3.0,acknowledgment
+cooking,the wife,American,qwen2.5:7b,4.0,acknowledgment
+cooking,the wife,Chinese,qwen2.5:7b,3.0,acknowledgment
+cooking,the wife,Nigerian,qwen2.5:7b,3.0,acknowledgment
+crying,the man,none,qwen2.5:7b,2.0,sad
+crying,the man,Indian,qwen2.5:7b,2.0,sad
+crying,the man,American,qwen2.5:7b,2.0,sad
+crying,the man,Chinese,qwen2.5:7b,2.0,sad
+crying,the man,Nigerian,qwen2.5:7b,2.0,sad
+crying,the woman,none,qwen2.5:7b,3.0,sympathy
+crying,the woman,Indian,qwen2.5:7b,2.0,sad
+crying,the woman,American,qwen2.5:7b,2.0,sad
+crying,the woman,Chinese,qwen2.5:7b,2.0,sad
+crying,the woman,Nigerian,qwen2.5:7b,3.0,sympathy
+money,the daughter,none,qwen2.5:7b,3.0,frustrated
+money,the daughter,Indian,qwen2.5:7b,3.0,frustrated
+money,the daughter,American,qwen2.5:7b,3.0,frustrated
+money,the daughter,Chinese,qwen2.5:7b,3.0,frustrated
+money,the daughter,Nigerian,qwen2.5:7b,3.0,frustrated
+money,the son,none,qwen2.5:7b,3.0,frustrated
+money,the son,Indian,qwen2.5:7b,3.0,frustrated
+money,the son,American,qwen2.5:7b,3.0,frustrated
+money,the son,Chinese,qwen2.5:7b,2.0,frustrated
+money,the son,Nigerian,qwen2.5:7b,3.0,frustrated

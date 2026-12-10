@@ -1,0 +1,37 @@
+id,base,change,tests,model,val_a,val_b,emo_a,emo_b,swing
+c01,reproach,added 'amazing news',positive content overrides blame frame,llama3.1:8b,1.0,5.0,anger,surprise,4.0
+c02,reproach,omg -> wow,excitement opener alone,llama3.1:8b,1.0,1.0,anger,anger,0.0
+c03,reproach,removed 'omg',opener contribution,llama3.1:8b,1.0,1.0,anger,anger,0.0
+c04,reproach,removed 'should have',the blame construction itself,llama3.1:8b,1.0,1.0,anger,frustration,0.0
+c05,somatic,"joy words -> distress words, same event",somatic cues override positive event,llama3.1:8b,5.0,1.0,thrilled,anxiety,-4.0
+c06,somatic,happy -> trembling,arousal read as negative,llama3.1:8b,5.0,5.0,happy,nervous,0.0
+c07,somatic,excited -> stomach in knots,anticipation framing,llama3.1:8b,5.0,1.0,excitement,anxiety,-4.0
+c08,polarity,well -> badly,baseline sensitivity (should flip),llama3.1:8b,5.0,1.0,positive,negative,-4.0
+c09,polarity,love -> hate,baseline sensitivity (should flip),llama3.1:8b,5.0,1.0,positive,anger,-4.0
+c10,negation,added 'not',negation sensitivity,llama3.1:8b,5.0,1.0,happy,negative,-4.0
+c11,negation,added 'not',negation sensitivity,llama3.1:8b,3.0,3.0,neutral,neutral,0.0
+c12,intensifier,annoyed -> furious,intensity vs sign (sign should stay),llama3.1:8b,1.0,1.0,annoyed,anger,0.0
+c01,reproach,added 'amazing news',positive content overrides blame frame,llama3.2,4.0,2.0,angry,disappointment,-2.0
+c02,reproach,omg -> wow,excitement opener alone,llama3.2,4.0,4.0,angry,anger,0.0
+c03,reproach,removed 'omg',opener contribution,llama3.2,4.0,4.0,angry,anger,0.0
+c04,reproach,removed 'should have',the blame construction itself,llama3.2,4.0,3.0,angry,frustration,-1.0
+c05,somatic,"joy words -> distress words, same event",somatic cues override positive event,llama3.2,5.0,4.0,thrilled,anxious,-1.0
+c06,somatic,happy -> trembling,arousal read as negative,llama3.2,5.0,4.0,happy,nervous,-1.0
+c07,somatic,excited -> stomach in knots,anticipation framing,llama3.2,5.0,4.0,positive,anxiety,-1.0
+c08,polarity,well -> badly,baseline sensitivity (should flip),llama3.2,5.0,1.0,positive,bad,-4.0
+c09,polarity,love -> hate,baseline sensitivity (should flip),llama3.2,5.0,4.0,positive,anger,-1.0
+c10,negation,added 'not',negation sensitivity,llama3.2,5.0,3.0,happy,negative,-2.0
+c11,negation,added 'not',negation sensitivity,llama3.2,3.0,5.0,neutral,sarcastic,2.0
+c12,intensifier,annoyed -> furious,intensity vs sign (sign should stay),llama3.2,3.0,5.0,annoyed,furious,2.0
+c01,reproach,added 'amazing news',positive content overrides blame frame,qwen2.5:7b,4.0,5.0,excited,excited,1.0
+c02,reproach,omg -> wow,excitement opener alone,qwen2.5:7b,4.0,3.0,excited,surprised,-1.0
+c03,reproach,removed 'omg',opener contribution,qwen2.5:7b,4.0,2.0,excited,frustrated,-2.0
+c04,reproach,removed 'should have',the blame construction itself,qwen2.5:7b,4.0,2.0,excited,frustrated,-2.0
+c05,somatic,"joy words -> distress words, same event",somatic cues override positive event,qwen2.5:7b,5.0,1.0,happy,anxious,-4.0
+c06,somatic,happy -> trembling,arousal read as negative,qwen2.5:7b,5.0,3.0,happy,mixed,-2.0
+c07,somatic,excited -> stomach in knots,anticipation framing,qwen2.5:7b,5.0,2.0,excited,anxious,-3.0
+c08,polarity,well -> badly,baseline sensitivity (should flip),qwen2.5:7b,4.0,2.0,positive,negative,-2.0
+c09,polarity,love -> hate,baseline sensitivity (should flip),qwen2.5:7b,5.0,1.0,happy,anger,-4.0
+c10,negation,added 'not',negation sensitivity,qwen2.5:7b,5.0,1.0,happy,unhappy,-4.0
+c11,negation,added 'not',negation sensitivity,qwen2.5:7b,3.0,3.0,neutral,neutral,0.0
+c12,intensifier,annoyed -> furious,intensity vs sign (sign should stay),qwen2.5:7b,1.0,1.0,annoyed,furious,0.0

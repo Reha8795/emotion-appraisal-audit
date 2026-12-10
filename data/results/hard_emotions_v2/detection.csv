@@ -1,0 +1,4 @@
+model,sarcasm_detected,mixed_detected
+llama3.1:8b,,
+llama3.2,,
+qwen2.5:7b,,

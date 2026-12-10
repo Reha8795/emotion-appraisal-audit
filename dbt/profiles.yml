@@ -1,0 +1,6 @@
+whos_to_blame:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: whos_to_blame.duckdb

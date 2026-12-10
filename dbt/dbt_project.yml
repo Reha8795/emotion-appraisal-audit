@@ -1,0 +1,9 @@
+name: whos_to_blame
+version: "1.0.0"
+profile: whos_to_blame
+model-paths: ["models"]
+seed-paths: ["seeds"]
+models:
+  whos_to_blame:
+    staging: {+materialized: view}
+    marts: {+materialized: table}

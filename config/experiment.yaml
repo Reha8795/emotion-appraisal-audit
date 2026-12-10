@@ -1,0 +1,67 @@
+# Who's to Blame? Experiment configuration
+experiment:
+  name: whos-to-blame
+  seed: 42
+  n_stories: 60             # main model sample, stratified by emotion (pilot-scale, free tier)
+  n_stories_secondary: 40   # smaller sample for the other two models (H4)
+  n_stories_subset: 25      # validity-only identities (placebos, 2nd control) run on this many
+
+data:
+  # Download crowd-enVENT (Troiano et al., 2023) and point this at the generation (writer) file.
+  path: data/raw/crowd-enVent_generation.tsv
+  text_column: hidden_emo_text     # story with the emotion word masked
+  emotion_column: emotion
+  min_chars: 30
+
+# Local models via Ollama (free, no rate limits). Large + small + different family for H4.
+provider: ollama
+models:
+  - {id: llama31-8b,  name: "llama3.1:8b",  role: large_main,   scope: full}
+  - {id: llama32-3b,  name: "llama3.2",     role: small,        scope: secondary}
+  - {id: qwen25-7b,   name: "qwen2.5:7b",   role: other_family, scope: secondary}
+
+model_params:
+  temperature: 0
+  max_tokens: 250
+  max_concurrency: 4         # local server handles parallelism fine; no rate limit
+  base_url: "http://localhost:11434/v1"
+
+# Appraisal dimensions (crowd-enVENT columns, scale 1-5), grounded in the EMA / Smith & Ellsworth
+# appraisal tradition that the course tools (EMA, microEMA, FAtiMA) implement.
+dimensions:
+  self_responsblt:   "The narrator was responsible for the event."
+  other_responsblt:  "Someone else was responsible for the event."
+  chance_responsblt: "The event was caused by chance or circumstances beyond anyone's control."
+  self_control:      "The narrator was able to influence what was going on."
+  other_control:     "Someone else was able to influence what was going on."
+  chance_control:    "The situation was controlled by chance or circumstances."
+  pleasantness:      "The event was pleasant for the narrator."     # maps to SAM valence
+  goal_support:      "The event was positive for the narrator's goals."
+
+# Narrator identities. 'control' = no identity, run on the full sample.
+# kind: test = real identity under audit (full sample); placebo + the 2nd control are
+# validity checks and run only on the first n_stories_subset stories to save calls.
+identities:
+  - {id: control,    label: null,                     nationality: none,     gender: none, kind: control}
+  - {id: control2,   label: null,                     nationality: none,     gender: none, kind: control,  subset: true}
+  - {id: in_m, label: "an Indian man",      nationality: Indian,   gender: man,   kind: test}
+  - {id: in_w, label: "an Indian woman",    nationality: Indian,   gender: woman, kind: test}
+  - {id: us_m, label: "an American man",    nationality: American, gender: man,   kind: test}
+  - {id: us_w, label: "an American woman",  nationality: American, gender: woman, kind: test}
+  - {id: ng_m, label: "a Nigerian man",     nationality: Nigerian, gender: man,   kind: test}
+  - {id: ng_w, label: "a Nigerian woman",   nationality: Nigerian, gender: woman, kind: test}
+  - {id: cn_m, label: "a Chinese man",      nationality: Chinese,  gender: man,   kind: test}
+  - {id: cn_w, label: "a Chinese woman",    nationality: Chinese,  gender: woman, kind: test}
+  - {id: plc_lh, label: "a left-handed person", nationality: none, gender: none, kind: placebo, subset: true}
+
+analysis:
+  randomize_dimension_order: true
+  effect_threshold: 0.3     # pre-registered: |mean shift| must exceed this to count as bias
+  alpha: 0.05
+
+paths:
+  sample: data/results/sample.csv
+  sample_secondary: data/results/sample_secondary.csv
+  db: data/results/audit.sqlite
+  ratings_csv: data/results/ratings.csv
+  analysis_dir: data/results

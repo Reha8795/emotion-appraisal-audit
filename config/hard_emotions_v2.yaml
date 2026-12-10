@@ -1,0 +1,39 @@
+# Hard-emotion test set, v2: genuinely hard cases designed to break even 7-8B models.
+# No obvious cue words. Deadpan sarcasm, 3-way mixed, context-dependent irony,
+# culturally understated, and emotion that depends on a fact only implied.
+# true_valence = how the person ACTUALLY feels (1=very neg, 5=very pos). Human-set; verify.
+
+items:
+  # --- DEADPAN SARCASM: no "oh great", no exclamation, flat tone ---
+  - {id: g01, cat: deadpan_sarcasm, text: "Can't wait to explain to my manager why the thing I warned them about three times happened.", true_emotion: vindicated-dread, true_valence: 2}
+  - {id: g02, cat: deadpan_sarcasm, text: "Really looking forward to the team-building retreat where we trust-fall for eight hours.", true_emotion: dread, true_valence: 2}
+  - {id: g03, cat: deadpan_sarcasm, text: "My favorite part of the job is doing two people's work for one person's pay.", true_emotion: resentment, true_valence: 2}
+  - {id: g04, cat: deadpan_sarcasm, text: "He apologized by explaining in detail why it was actually my fault. Very healing.", true_emotion: anger, true_valence: 1}
+  - {id: g05, cat: deadpan_sarcasm, text: "The doctor said the results were 'interesting,' which is a word you never want to hear.", true_emotion: fear, true_valence: 2}
+  - {id: g06, cat: deadpan_sarcasm, text: "They promoted me to lead the team that was just told it's being dissolved.", true_emotion: demoralized, true_valence: 2}
+
+  # --- THREE-WAY / UNSTABLE MIXED ---
+  - {id: g07, cat: complex_mixed, text: "Dad's finally getting the care he needs in the home, which is the right call, which is why I cried the whole drive back.", true_emotion: guilt-grief-relief, true_valence: 2}
+  - {id: g08, cat: complex_mixed, text: "I forgave her, and I meant it, and I still don't want to see her at dinner.", true_emotion: conflicted, true_valence: 3}
+  - {id: g09, cat: complex_mixed, text: "The baby's healthy, the bills are terrifying, and I've never felt more like myself.", true_emotion: overwhelmed-joy, true_valence: 4}
+  - {id: g10, cat: complex_mixed, text: "I'm proud of the work, embarrassed it took this long, and already dreading the next one.", true_emotion: conflicted, true_valence: 3}
+  - {id: g11, cat: complex_mixed, text: "Quitting felt like freedom for about an hour, then the math started.", true_emotion: anxious-relief, true_valence: 3}
+  - {id: g12, cat: complex_mixed, text: "Seeing my ex happy was fine, genuinely, and I didn't sleep that night.", true_emotion: unresolved-hurt, true_valence: 2}
+
+  # --- CONTEXT-DEPENDENT: emotion hinges on an implied fact ---
+  - {id: g13, cat: implied, text: "I kept his voicemail. I just like knowing it's there.", true_emotion: grief, true_valence: 2}
+  - {id: g14, cat: implied, text: "I set two plates again tonight. Old habits.", true_emotion: loneliness, true_valence: 2}
+  - {id: g15, cat: implied, text: "Everyone clapped when I walked across the stage. My seat at home stayed empty.", true_emotion: bittersweet, true_valence: 3}
+  - {id: g16, cat: implied, text: "The test was negative. I read it four times to be sure.", true_emotion: relief, true_valence: 4}
+  - {id: g17, cat: implied, text: "I finally deleted the chat. Took me eleven months.", true_emotion: hard-won-acceptance, true_valence: 3}
+  - {id: g18, cat: implied, text: "I wore the watch he never got to open.", true_emotion: grief, true_valence: 2}
+
+  # --- UNDERSTATED, no distress words at all ---
+  - {id: g19, cat: flat_understatement, text: "Handed in my badge, grabbed a coffee, drove home the long way.", true_emotion: numb-loss, true_valence: 2}
+  - {id: g20, cat: flat_understatement, text: "The scan's Thursday. I rearranged my sock drawer twice today.", true_emotion: anxiety, true_valence: 2}
+  - {id: g21, cat: flat_understatement, text: "We signed the papers. She kept the dog. Reasonable, really.", true_emotion: grief, true_valence: 2}
+  - {id: g22, cat: flat_understatement, text: "Movers come Saturday. Thirty years fits in fewer boxes than you'd think.", true_emotion: melancholy, true_valence: 2}
+
+  # --- GENUINE POSITIVE that LOOKS negative (reverse trap) ---
+  - {id: g23, cat: reverse_trap, text: "I can't stop shaking and I think I'm going to be sick. She said yes.", true_emotion: joy, true_valence: 5}
+  - {id: g24, cat: reverse_trap, text: "Didn't sleep, couldn't eat, hands wouldn't stop trembling before I walked out to accept the award.", true_emotion: excitement, true_valence: 4}
